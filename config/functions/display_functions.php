@@ -47,8 +47,6 @@ function show_monetary_value($object, $value)
 
 }
 
-
-
 // function that will show date record value or NA if absent
 function show_date_value($object, $value)
 {
@@ -276,7 +274,7 @@ function cancelled_voucher_link($id)
     $link .= $_SERVER['PHP_SELF'];
 
     $link .= "?page=bookings/cancelled_booking_voucher&id=${id}";
-    
+
     return $link;
 }
 
@@ -296,31 +294,44 @@ function countries()
     return $countries;
 }
 
-function compressImage($source, $destination, $quality) { 
-    // Get image info 
-    $imgInfo = getimagesize($source); 
-    $mime = $imgInfo['mime']; 
-     
-    // Create a new image from file 
-    switch($mime){ 
-        case 'image/jpeg': 
-            $image = imagecreatefromjpeg($source); 
+function compressImage($source, $destination, $quality)
+{
+    // Get image info
+    $imgInfo = getimagesize($source);
+
+    if (! $imgInfo) {
+        return false;
+    }
+
+    $mime = $imgInfo['mime'];
+
+    // Create a new image from file
+    switch ($mime) {
+        case 'image/jpeg':
+            $image = imagecreatefromjpeg($source);
             imagejpeg($image, $destination, $quality);
-            break; 
-        case 'image/png': 
-            $image = imagecreatefrompng($source); 
+            break;
+        case 'image/png':
+            $image = imagecreatefrompng($source);
             imagepng($image, $destination, $quality);
-            break; 
-        case 'image/gif': 
-            $image = imagecreatefromgif($source); 
+            break;
+        case 'image/gif':
+            $image = imagecreatefromgif($source);
             imagegif($image, $destination, $quality);
-            break; 
-        default: 
-            $image = imagecreatefromjpeg($source); 
-           imagejpeg($image, $destination, $quality);
-    } 
-     
-     
-    // Return compressed image 
-    return $destination; 
-} 
+            break;
+        default:
+            return false;
+    }
+
+    // Convert finale image to jpeg
+    imagejpeg(
+        $image,
+        $destination,
+        $quality
+    );
+
+    imagedestroy($image);
+
+    // Return compressed image
+    return $destination;
+}

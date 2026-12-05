@@ -15,7 +15,7 @@ try {
     |--------------------------------------------------------------------------
     */
 
-    $base_url = "../../html/files/customers";
+    $base_url = "/var/www/html/files/customers";
 
     $profileImage = null;
     $idFrontImage = null;
@@ -56,7 +56,7 @@ try {
 
         compressImage(
             $_FILES['id_image']['tmp_name'],
-            $base_url . "id/" . $idFrontImage,
+            $base_url . "/id/" . $idFrontImage,
             70
         );
     }
@@ -69,7 +69,7 @@ try {
 
         compressImage(
             $_FILES['id_image_back']['tmp_name'],
-            $base_url . "id/" . $idBackImage,
+            $base_url . "/id/" . $idBackImage,
             70
         );
     }
