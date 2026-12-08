@@ -5,7 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: index.php?page=client/new_client");
     exit;
 }
-
+var_dump($con);
 try {
     $con->beginTransaction();
 
