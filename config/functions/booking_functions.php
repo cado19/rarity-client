@@ -592,7 +592,7 @@ function booking_voucher_details($id)
         $con->beginTransaction();
 
         $sql = "SELECT
-                    b.id, b.booking_no, b.custom_rate, b.driver_fee, b.fuel, b.vat, b.total,
+                    b.id, b.booking_no, b.custom_rate, b.voucher_rate, b.driver_fee, b.fuel, b.vat, b.total,
                     b.cdw_total, b.subtotal, b.start_date, b.start_time, b.end_date, b.end_time,
                     b.created_at,
                     vb.make, vb.model, vb.number_plate, vp.daily_rate,

@@ -13,17 +13,17 @@
     $ultimate_total = 0;
 
     if ($voucher['driver_fee'] > 0) {
-        $ultimate_total += $voucher['driver_fee'];
+    $ultimate_total += $voucher['driver_fee'];
     }
 
     if ($voucher['fuel'] > 0) {
-        $ultimate_total += $voucher['fuel'];
+    $ultimate_total += $voucher['fuel'];
     }
 
     if ($voucher['vat'] > 0) {
-        $ultimate_total += $voucher['total'];
+    $ultimate_total += $voucher['total'];
     } else {
-        $ultimate_total += $voucher['subtotal'];
+    $ultimate_total += $voucher['subtotal'];
     }
 
 ?>
@@ -49,7 +49,7 @@
             <?php if ($voucher['custom_rate'] == 0): ?>
                 <p><b>Daily Rate:</b><?php echo " "; ?>Ksh. <?php show_numeric_value($voucher, 'daily_rate'); ?>/-</p>
             <?php else: ?>
-                <p><b>Daily Rate:</b><?php echo " "; ?><del>Ksh. <?php show_numeric_value($voucher, 'daily_rate'); ?>/-</del> <ins>Ksh. <?php show_numeric_value($voucher, 'custom_rate'); ?>/-</ins></p>
+                <p><b>Daily Rate:</b><?php echo " "; ?><del>Ksh. <?php $voucher['voucher_rate'] > 0 ? show_numeric_value($voucher, 'voucher_rate') : show_numeric_value($voucher, 'daily_rate'); ?>/-</del> <ins>Ksh. <?php show_numeric_value($voucher, 'custom_rate'); ?>/-</ins></p>
             <?php endif; ?>
 
             <p><b>Fuel Fee:</b><?php echo " "; ?>Ksh. <?php show_numeric_value($voucher, 'fuel'); ?>/-</p>

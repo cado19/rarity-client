@@ -19,27 +19,28 @@
 
     $ultimate_total = 0;
 
-    $driver_fee  = $voucher['driver_fee'];
-    $fuel_fee    = $voucher['fuel'];
-    $daily_rate  = $voucher['daily_rate'];
-    $custom_rate = $voucher['custom_rate'];
-    $cdw_total   = $voucher['cdw_total'];
-    $total       = $voucher['total'];
-    $subtotal    = $voucher['subtotal'];
-    $vat         = $voucher['vat'];
+    $driver_fee   = $voucher['driver_fee'];
+    $fuel_fee     = $voucher['fuel'];
+    $daily_rate   = $voucher['daily_rate'];
+    $custom_rate  = $voucher['custom_rate'];
+    $voucher_rate = $voucher['voucher_rate'];
+    $cdw_total    = $voucher['cdw_total'];
+    $total        = $voucher['total'];
+    $subtotal     = $voucher['subtotal'];
+    $vat          = $voucher['vat'];
 
     if ($voucher['driver_fee'] > 0) {
-        $ultimate_total += $voucher['driver_fee'];
+    $ultimate_total += $voucher['driver_fee'];
     }
 
     if ($voucher['fuel'] > 0) {
-        $ultimate_total += $voucher['fuel'];
+    $ultimate_total += $voucher['fuel'];
     }
 
     if ($voucher['vat'] > 0) {
-        $ultimate_total += $voucher['total'];
+    $ultimate_total += $voucher['total'];
     } else {
-        $ultimate_total += $voucher['subtotal'];
+    $ultimate_total += $voucher['subtotal'];
     }
 
     //convert values to usd
@@ -56,6 +57,7 @@
             $fuel_fee_usd       = round($fuel_fee * $rate_usd, 2);
             $daily_rate_usd     = round($daily_rate * $rate_usd, 2);
             $custom_rate_usd    = round($custom_rate * $rate_usd, 2);
+            $voucher_rate_usd   = round($voucher_rate * $rate_usd, 2);
             $cdw_total_usd      = round($cdw_total * $rate_usd, 2);
             $total_usd          = round($total * $rate_usd, 2);
             $ultimate_total_usd = round($ultimate_total * $rate_usd, 2);
@@ -95,7 +97,7 @@
             <?php if ($voucher['custom_rate'] == 0): ?>
                 <p><b>Daily Rate:</b><?php echo " "; ?>$<?php echo $daily_rate_usd; ?>/-</p>
             <?php else: ?>
-                <p><b>Daily Rate:</b><?php echo " "; ?><del>$<?php echo $daily_rate_usd; ?>/-</del> <ins>$<?php echo $custom_rate_usd; ?>/-</ins></p>
+                <p><b>Daily Rate:</b><?php echo " "; ?><del>$<?php $voucher_rate > 0 ? echo $voucher_rate_usd : echo $daily_rate_usd; ?>/-</del> <ins>$<?php echo $custom_rate_usd; ?>/-</ins></p>
             <?php endif; ?>
 
             <p><b>Fuel Fee:</b><?php echo " "; ?>$<?php echo $fuel_fee_usd; ?>/-</p>
